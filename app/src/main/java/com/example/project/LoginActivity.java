@@ -26,27 +26,27 @@ public class LoginActivity extends AppCompatActivity {
             return insets;
         });
 
-        EditText etUser = findViewById(R.id.etUser);
+        EditText etEmail = findViewById(R.id.etEmail);
         EditText etPass = findViewById(R.id.etPass);
         Button btnLogin = findViewById(R.id.btnLogin);
         TextView tvGoRegister = findViewById(R.id.tvGoRegister);
 
         // Data from the register screen (null if we came from Splash)
-        String regUser = getIntent().getStringExtra("username");
+        String regEmail = getIntent().getStringExtra("email");
         String regPass = getIntent().getStringExtra("password");
 
         btnLogin.setOnClickListener(v -> {
-            String user = etUser.getText().toString().trim();
+            String email = etEmail.getText().toString().trim();
             String pass = etPass.getText().toString().trim();
 
-            if (user.isEmpty() || pass.isEmpty()) {
+            if (email.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
-            } else if (regUser == null || regPass == null) {
+            } else if (regEmail == null || regPass == null) {
                 Toast.makeText(this, "No account yet - please sign up first", Toast.LENGTH_SHORT).show();
-            } else if (user.equals(regUser) && pass.equals(regPass)) {
+            } else if (email.equals(regEmail) && pass.equals(regPass)) {
                 Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(this, "Wrong username or password", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Wrong e-mail or password", Toast.LENGTH_SHORT).show();
             }
         });
 

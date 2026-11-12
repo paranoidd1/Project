@@ -24,18 +24,18 @@ public class RegisterActivity extends AppCompatActivity {
             return insets;
         });
 
-        EditText etUser = findViewById(R.id.etRegUser);
+        EditText etEmail = findViewById(R.id.etRegEmail);
         EditText etPass = findViewById(R.id.etRegPass);
         EditText etConfirm = findViewById(R.id.etRegConfirm);
         Button btnRegister = findViewById(R.id.btnRegister);
 
         btnRegister.setOnClickListener(v -> {
-            String user = etUser.getText().toString().trim();
+            String email = etEmail.getText().toString().trim();
             String pass = etPass.getText().toString();
             String confirm = etConfirm.getText().toString();
 
-            if (user.isEmpty()) {
-                etUser.setError("Required field");
+            if (email.isEmpty()) {
+                etEmail.setError("Required field");
                 return;
             }
             if (pass.length() < 6) {
@@ -48,7 +48,7 @@ public class RegisterActivity extends AppCompatActivity {
             }
 
             Intent intent = new Intent(this, LoginActivity.class);
-            intent.putExtra("username", user);
+            intent.putExtra("email", email);
             intent.putExtra("password", pass);
             startActivity(intent);
             finish();
