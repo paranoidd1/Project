@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -24,16 +25,29 @@ public class RegisterActivity extends AppCompatActivity {
             return insets;
         });
 
+        EditText etUsername = findViewById(R.id.etRegUsername);
         EditText etEmail = findViewById(R.id.etRegEmail);
         EditText etPass = findViewById(R.id.etRegPass);
         EditText etConfirm = findViewById(R.id.etRegConfirm);
         Button btnRegister = findViewById(R.id.btnRegister);
+        TextView tvGoLogin = findViewById(R.id.tvGoLogin);
+
+        tvGoLogin.setOnClickListener(v -> {
+            Intent intent = new Intent(this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+        });
 
         btnRegister.setOnClickListener(v -> {
+            String username = etUsername.getText().toString().trim();
             String email = etEmail.getText().toString().trim();
             String pass = etPass.getText().toString();
             String confirm = etConfirm.getText().toString();
 
+            if (username.isEmpty()) {
+                etUsername.setError("Required field");
+                return;
+            }
             if (email.isEmpty()) {
                 etEmail.setError("Required field");
                 return;
@@ -48,6 +62,7 @@ public class RegisterActivity extends AppCompatActivity {
             }
 
             Intent intent = new Intent(this, LoginActivity.class);
+            intent.putExtra("username", username);
             intent.putExtra("email", email);
             intent.putExtra("password", pass);
             startActivity(intent);

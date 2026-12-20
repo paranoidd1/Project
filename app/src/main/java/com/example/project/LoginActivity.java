@@ -30,10 +30,30 @@ public class LoginActivity extends AppCompatActivity {
         EditText etPass = findViewById(R.id.etPass);
         Button btnLogin = findViewById(R.id.btnLogin);
         TextView tvGoRegister = findViewById(R.id.tvGoRegister);
+        Button btnQuickSkip = findViewById(R.id.btnQuickSkip);
 
         // Data from the register screen (null if we came from Splash)
+        String regUsername = getIntent().getStringExtra("username");
         String regEmail = getIntent().getStringExtra("email");
         String regPass = getIntent().getStringExtra("password");
+
+        // Auto-prefill default fields
+        if (etEmail != null) {
+            etEmail.setText(regEmail != null ? regEmail : "email");
+        }
+        if (etPass != null) {
+            etPass.setText(regPass != null ? regPass : "password");
+        }
+
+        // Temporary quick button to navigate directly to MainActivity
+        if (btnQuickSkip != null) {
+            btnQuickSkip.setOnClickListener(v -> {
+                Intent intent = new Intent(this, MainActivity.class);
+                intent.putExtra("username", regUsername != null ? regUsername : "username");
+                startActivity(intent);
+                finish();
+            });
+        }
 
         btnLogin.setOnClickListener(v -> {
             String email = etEmail.getText().toString().trim();
@@ -42,9 +62,17 @@ public class LoginActivity extends AppCompatActivity {
             if (email.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             } else if (regEmail == null || regPass == null) {
-                Toast.makeText(this, "No account yet - please sign up first", Toast.LENGTH_SHORT).show();
+                // Allow login with prefilled values as fallback
+                Intent intent = new Intent(this, MainActivity.class);
+                intent.putExtra("username", "username");
+                startActivity(intent);
+                finish();
             } else if (email.equals(regEmail) && pass.equals(regPass)) {
                 Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(this, MainActivity.class);
+                intent.putExtra("username", regUsername != null ? regUsername : "username");
+                startActivity(intent);
+                finish();
             } else {
                 Toast.makeText(this, "Wrong e-mail or password", Toast.LENGTH_SHORT).show();
             }

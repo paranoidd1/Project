@@ -2,11 +2,32 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="app_background">#FAEBD7</color>
-    <color name="accent">#C8742B</color>
-    <color name="button_gradient_start">#2B2A2F</color>
-    <color name="button_gradient_end">#8E4AA0</color>
-    <color name="text_dark">#000000</color>
-    <color name="text_hint">#000000</color>
-    <color name="logo_purple">#8E4AA0</color>
+
+    <color name="app_background">#08060E</color>
+    <color name="accent">#7B3FA6</color>
+    <color name="button_gradient_start">#7B3FA6</color>
+    <color name="button_gradient_end">#421D5E</color>
+
+    <color name="text_dark">#FFFFFF</color>
+    <color name="text_hint">#8A7DAB</color>
+    <color name="logo_purple">#9A55CC</color>
+    <color name="text_secondary">#A99CBD</color>
+    <color name="text_muted">#756794</color>
+
+    <color name="card_bg">#120D1C</color>
+    <color name="card_stroke">#281E3B</color>
+    <color name="field_bg">#181226</color>
+
+    <color name="cat_products">#120D1C</color>
+    <color name="cat_shopping">#120D1C</color>
+    <color name="cat_housing">#120D1C</color>
+    <color name="cat_transport">#120D1C</color>
+    <color name="cat_car">#120D1C</color>
+    <color name="cat_entertainment">#120D1C</color>
+    <color name="cat_digital">#120D1C</color>
+    <color name="cat_connection">#120D1C</color>
+    <color name="cat_finance">#120D1C</color>
+    <color name="cat_investments">#120D1C</color>
+    <color name="cat_medicine">#120D1C</color>
+    <color name="cat_insurance">#120D1C</color>
 </resources>

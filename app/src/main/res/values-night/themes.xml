@@ -1,7 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Project" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <!-- DARK theme — kept for future use, not currently applied -->
+    <style name="Base.Theme.Project" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#9C46C0</item>
+        <item name="colorPrimaryVariant">#62238C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSurface">#1F0F33</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="android:windowBackground">@drawable/bg_screen_finance</item>
     </style>
+
+    <style name="Theme.Project" parent="Base.Theme.Project" />
 </resources>
